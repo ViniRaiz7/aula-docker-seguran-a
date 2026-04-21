@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auth JWT + Recados</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Sistema de Recados</h1>
+    <p class="subtitulo">JWT + PostgreSQL + Docker</p>
+
+    <section class="card">
+      <h2>Cadastro</h2>
+      <form id="register-form">
+        <input type="text" id="register-name" placeholder="Nome" required />
+        <input type="email" id="register-email" placeholder="Email" required />
+        <input type="password" id="register-password" placeholder="Senha" required />
+        <button type="submit">Cadastrar</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Login</h2>
+      <form id="login-form">
+        <input type="email" id="login-email" placeholder="Email" required />
+        <input type="password" id="login-password" placeholder="Senha" required />
+        <button type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Usuário logado</h2>
+      <div id="user-info">Nenhum usuário autenticado.</div>
+      <button id="btn-logout" type="button">Sair</button>
+    </section>
+
+    <section class="card">
+      <h2>Novo recado</h2>
+      <form id="recado-form">
+        <input type="text" id="recado-texto" placeholder="Digite um recado" required />
+        <button type="submit">Salvar recado</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Meus recados</h2>
+      <button id="btn-load-recados" type="button">Atualizar recados</button>
+      <ul id="lista-recados"></ul>
+    </section>
+
+    <p id="mensagem"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

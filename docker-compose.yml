@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: postgres-recados
+    environment:
+      POSTGRES_DB: recadosdb
+      POSTGRES_USER: aluno
+      POSTGRES_PASSWORD: senha123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  backend:
+    build: ./backend
+    container_name: backend-recados
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: recadosdb
+      DB_USER: aluno
+      DB_PASSWORD: senha123
+      JWT_SECRET: meu_segredo_super_secreto
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    container_name: frontend-recados
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
